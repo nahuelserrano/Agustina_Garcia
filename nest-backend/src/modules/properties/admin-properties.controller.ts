@@ -14,7 +14,6 @@ import {
   UseInterceptors,
 } from '@nestjs/common';
 import { FilesInterceptor } from '@nestjs/platform-express';
-import { memoryStorage } from 'multer';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { MAX_IMAGE_SIZE, MAX_IMAGES } from './dto/admin-property.dto';
 import { GeocodingService } from './geocoding.service';
@@ -22,7 +21,6 @@ import { AdminPublicationView, LocalPropertiesService } from './local-properties
 import { PropertiesService } from './properties.service';
 
 const imageUploadInterceptor = FilesInterceptor('images', MAX_IMAGES, {
-  storage: memoryStorage(),
   limits: {
     fileSize: MAX_IMAGE_SIZE,
     files: MAX_IMAGES,

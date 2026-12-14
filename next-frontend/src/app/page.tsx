@@ -17,6 +17,8 @@ import { fetchProperties, fetchPropertyTypes } from '@/lib/api/properties';
 import { PHONE_WA, CONTACT_EMAIL, waLink } from '@/constants/contact';
 import styles from './page.module.css';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'Inmobiliaria Agustina García',
 };
@@ -45,8 +47,10 @@ const STEPS = [
 ];
 
 export default async function HomePage() {
-  const response = await fetchProperties({ page: 1, pageSize: 12 });
-  const propertyTypes = await fetchPropertyTypes().catch(() => []);
+  const [response, propertyTypes] = await Promise.all([
+    fetchProperties({ page: 1, pageSize: 12 }),
+    fetchPropertyTypes().catch(() => []),
+  ]);
 
   return (
     <div className="bg-crema">
@@ -72,7 +76,7 @@ export default async function HomePage() {
                 Ver propiedades
               </Link>
               <Link href="/sobre-mi" className="btn btn-outline px-7 py-3.5 text-base">
-               Quiero saber más
+                Quiero saber más
               </Link>
             </div>
           </div>
@@ -114,7 +118,7 @@ export default async function HomePage() {
       {/* -------------------------------------- Cómo trabajamos + contacto rápido */}
       <section className="px-5 pb-8 pt-20 sm:px-8 sm:pb-10">
         <div className="container grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:items-stretch">
-            <div className="rounded-3xl border border-arena bg-white p-8 sm:p-10">
+          <div className="rounded-3xl border border-arena bg-white p-8 sm:p-10">
             <p className="eyebrow">Cómo trabajamos?</p>
             <h2 className="mt-2 max-w-md font-sans text-3xl font-semibold tracking-tight">
               Un proceso claro y acompañado

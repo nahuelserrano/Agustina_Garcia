@@ -7,7 +7,7 @@ import type {
   PropertyStatus,
 } from '@/types/admin-property';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001';
+const API_URL = '/api/backend';
 
 export class AdminApiError extends Error {
   constructor(

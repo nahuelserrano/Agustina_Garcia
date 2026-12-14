@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { label: 'Propiedades', href: '/propiedades' },
   { label: 'Sobre mí', href: '/sobre-mi' },
   { label: 'Contacto', href: '/#contacto' },
+  { label: 'Administración', href: '/administracion' },
 ];
 
 const SERVICIOS = ['Tasaciones', 'Asesoramiento legal', 'Administración', 'Comercialización'];

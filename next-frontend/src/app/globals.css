@@ -50,6 +50,10 @@ body {
     @apply w-full rounded-lg border border-arena bg-white px-3.5 py-2.5 text-sm text-noche placeholder:text-noche/40 transition-colors focus:border-verde focus:outline-none focus:ring-2 focus:ring-verde/25;
   }
 
+  .admin-field {
+    @apply mt-1.5 w-full rounded-xl border border-arena bg-white px-3.5 py-2.5 text-sm text-noche outline-none transition-colors focus:border-verde focus:ring-2 focus:ring-verde/20;
+  }
+
   .field-label {
     @apply mb-1.5 block font-sans text-[0.8rem] font-medium text-noche/80;
   }

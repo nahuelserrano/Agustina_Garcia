@@ -1,0 +1,133 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique @db.VarChar(255)
+  passwordHash String   @map("password_hash") @db.VarChar(255)
+  name         String   @db.VarChar(255)
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+model Property {
+  id                 Int                    @id @default(autoincrement())
+  slug               String                 @unique @db.VarChar(255)
+  status             PropertyStatusEnum     @default(disponible)
+  type               PropertyTypeEnum
+  category           OperationEnum
+  price              Int
+  currency           CurrencyEnum           @default(USD)
+  hidePrice          Boolean                @default(false) @map("hide_price")
+  isMortgageEligible Boolean?               @map("is_mortgage_eligible")
+  address            String                 @db.VarChar(255)
+  city               String                 @default("Tandil") @db.VarChar(120)
+  neighborhood       String?                @db.VarChar(150)
+  lat                Float
+  lng                Float
+  surface            Int
+  constructedArea    Int?                   @map("constructed_area")
+  uncoveredSurface   Int?                   @map("uncovered_surface")
+  semicoveredSurface Int?                   @map("semicovered_surface")
+  frontMs            Float?                 @map("front_ms")
+  backgroundMs       Float?                 @map("background_ms")
+  bedrooms           Int?
+  bathrooms          Int?
+  garage             Int?
+  floors             Int?
+  antiquity          Int?
+  condition          PropertyConditionEnum?
+  services           ServiceEnum[]          @default([])
+  description        String                 @db.Text
+  publishedAt        DateTime               @default(now()) @map("published_at")
+  createdAt          DateTime               @default(now()) @map("created_at")
+  updatedAt          DateTime               @updatedAt @map("updated_at")
+  images             PropertyImage[]
+
+  @@index([status, publishedAt(sort: Desc)], map: "idx_properties_status_published")
+  @@index([type, category, status], map: "idx_properties_type_category_status")
+  @@map("properties")
+}
+
+model PropertyImage {
+  id                 Int      @id @default(autoincrement())
+  propertyId         Int      @map("property_id")
+  url                String   @db.VarChar(500)
+  cloudinaryPublicId String   @map("cloudinary_public_id") @db.VarChar(500)
+  position           Int
+  isMain             Boolean  @default(false) @map("is_main")
+  property           Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@index([propertyId], map: "idx_property_images_property_id")
+  @@map("property_images")
+}
+
+enum PropertyTypeEnum {
+  casa
+  departamento
+  campo
+  local_comercial
+  lote
+  quinta
+  galpon
+  cabanas_hoteles_otros
+  fondo_comercio
+  cochera
+
+  @@map("property_type_enum")
+}
+
+enum OperationEnum {
+  venta
+  alquiler
+  alquiler_temporario
+
+  @@map("operation_enum")
+}
+
+enum CurrencyEnum {
+  USD
+  ARS
+
+  @@map("currency_enum")
+}
+
+enum PropertyStatusEnum {
+  disponible
+  reservada
+  retasada
+  vendida
+  alquilada
+
+  @@map("property_status_enum")
+}
+
+enum PropertyConditionEnum {
+  a_estrenar
+  excelente
+  muy_bueno
+  bueno
+  regular
+  a_refaccionar
+  a_demoler
+
+  @@map("property_condition_enum")
+}
+
+enum ServiceEnum {
+  agua
+  luz
+  gas
+  internet
+  cloacas
+
+  @@map("service_enum")
+}

@@ -19,6 +19,7 @@ export function formatPrice(price: PropertyPrice): string {
 const OPERATION_LABELS: Record<string, string> = {
   venta: 'Venta',
   alquiler: 'Alquiler',
+  alquiler_temporario: 'Alquiler temporario',
   sale: 'Venta',
   rent: 'Alquiler',
   renta: 'Alquiler',

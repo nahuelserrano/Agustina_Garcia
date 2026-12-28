@@ -92,17 +92,21 @@ export const propertyFormSchema = z
     garage: optionalNumber,
     floors: optionalNumber,
     antiquity: optionalNumber,
-    condition: z
-      .enum([
-        'a_estrenar',
-        'excelente',
-        'muy_bueno',
-        'bueno',
-        'regular',
-        'a_refaccionar',
-        'a_demoler',
-      ])
-      .optional(),
+    // El <select> vacío envía '', que un enum opcional rechaza.
+    condition: z.preprocess(
+      (val) => (val === '' ? undefined : val),
+      z
+        .enum([
+          'a_estrenar',
+          'excelente',
+          'muy_bueno',
+          'bueno',
+          'regular',
+          'a_refaccionar',
+          'a_demoler',
+        ])
+        .optional(),
+    ),
     services: z.array(z.enum(['agua', 'luz', 'gas', 'internet', 'cloacas'])).default([]),
     description: z
       .string()
@@ -223,7 +227,7 @@ export function buildPropertyFormData(
     }
   }
 
-  if (values.condition) {
+  if (values.condition && !TYPES_WITHOUT_CONDITION.has(values.type)) {
     formData.append('condition', values.condition);
   }
 
